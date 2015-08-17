@@ -11,8 +11,8 @@
 * Support for @Deployment based scopes for Droidium and iOSium containers
 
 * Extending Drone with new browser life cycles:
-** Class life cycle
-* such as one browser per test suite
++ Class life cycle
+- such as one browser per test suite
 * Smoother and easier integration with existing and future extensions
 * Support for Drones bounded to deployments
 * and much more
