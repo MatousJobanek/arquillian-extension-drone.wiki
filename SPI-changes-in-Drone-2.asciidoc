@@ -16,7 +16,7 @@
 
 
 == DronePoint
-* Added an injection point called DronePoint which is a unique description of a Drone in code
+* Added an injection point called _DronePoint_ which is a unique description of a Drone in code
 * Provides:
 ** Lifecycle representing a scope the Drone belongs to
 ** Qualifiers
