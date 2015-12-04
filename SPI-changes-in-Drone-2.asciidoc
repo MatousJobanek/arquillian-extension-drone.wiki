@@ -1,0 +1,69 @@
+= SPI changes in Drone 2
+
+== Multiple Drone scopes
+* *Class scope*
+** Corresponds to the deployment scope
+** Drone will be prepared in the BeforeClass phase and destroyed in the AfterClass phase, resulting in a one instance for all tests.
+** For declaration is used an annotation @ClassLifecycle
+
+* *Method scope* 
+** Corresponds to the test method scope
+** Drone will be prepared in the Before phase and destroyed in the After phase, resulting in a fresh instance of drone for every test.
+** For declaration is used an annotation @MethodLifecycle
+
+* *Deployment scope*
+** Deployment lifecycle means the drone will be prepared in BeforeClass and destroyed in BeforeUnDeploy
+
+
+== DronePoint
+* Added an injection point called DronePoint which is a unique description of a Drone in code
+* Provides:
+** Lifecycle representing a scope the Drone belongs to
+** Qualifiers
+** A Drone type
+* DronePoint is used there in the event calls as a parameter instead of the former two parameters - drone type and list of qualifiers
+* For each DronePoint there is an unique *DronePointContext* which stores configuration, future instance and metadata.
+** All these DronePointContexts for the drone points and the global configuration are stored in the DroneContext class. This class also allows to find drone points based on given filters.
+
+== CachingCallable
+* Added a cache CachingCallable for caching a return value of java.util.concurrent.Callable#call() and each next call of the method
+
+== Filters
+* Added filters to make finding injection points much easier:
+* Classes:
+	** _Utility classes:_	
+		*** DronePointFilter - Utility class used for filtering injection points.
+		*** FilterableResult - Utility for performing filter operation over a set of drone points.
+
+	** _Filters:_
+		*** AnnotationFilter - for finding injection points by the qualifier
+		*** DeploymentFilter - for finding deployment injection points.
+		*** DroneInstantiatedFilter - for finding all injection points for which drone has been instantiated.
+		*** InverseFilter - for finding everything that its underlying one do not
+		*** LifecycleFilter - for finding injection points by the lifecycle.
+		*** QualifierFilter - for finding injection points by the qualifier.
+
+== Commands
+* Introduced a new abstraction of commands
+* They are basically events which when fired they trigger series of events and operations resulting in some complete result
+* Classes:
+	** InjectionPointCommand - an abstract parent class
+	** PrepareDrone - trigger the preparation of a drone
+	** DestroyDrone - trigger the destruction of a drone
+
+== Events: 
+* There has been replaced two couples of events:
++
+.................
+BeforeDroneCallableCreated
+AfterDroneConfigured
+
+BeforeDroneConfigured
+AfterDroneCallableCreated
+.................
+with one couple of events:
++
+.................
+BeforeDronePrepared
+AfterDronePrepared
+.................
