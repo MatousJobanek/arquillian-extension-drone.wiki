@@ -19,15 +19,19 @@
 ** For injection point used as a method parameter of some test method the Method scope is used as the default scope
 
 
-== DronePoint, DronePointContext, DroneContext
+== DronePoint
 * Added an injection point called *_DronePoint_* which is a unique description of a Drone in a code
 * Provides:
 ** Lifecycle representing a scope the Drone belongs to
 ** Qualifiers
 ** A Drone type
 * The DronePoint is used there in the event calls as a parameter instead of the former two parameters - drone type and list of qualifiers
-* For each DronePoint there is an unique *_DronePointContext_* which stores configuration, future instance and metadata.
-** All these DronePointContexts for the drone points and the global configuration are stored in the *_DroneContext_* class. This class also allows to find drone points based on given filters.
+
+==== DronePointContext
+* For each _DronePoint_ there is an unique *_DronePointContext_* which stores configuration, future instance and metadata.
+
+==== DroneContext
+* All the _DronePointContexts_ for the drone points and the global configuration are stored there in the *_DroneContext_* class. This class also allows to find drone points based on given filters.
 
 == CachingCallable
 * Added a cache *_CachingCallable_* for caching a return value of java.util.concurrent.Callable#call() and each next call of the method
