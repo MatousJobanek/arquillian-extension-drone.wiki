@@ -85,5 +85,47 @@ AfterDronePrepared
 +
 - They are called before/after a callable and configuration preparation. This ensures that both or none of the objects should be present.
 
+{nbsp} +
 
 * Event flow:
++
+(c) - command
+(e) - event
++
+....
+|BeforeSuite
+ \
+  |------> (e) BeforeDroneExtensionConfigured
+  |------> (e) AfterDroneExtensionConfigured
+ /
+|BeforeClass
+ \
+  |------> (c) PrepareDrone
+         \-----> (e) BeforeDronePrepared
+         \-----> (e) AfterDronePrepared
+ /
+| BeforeRules
+ \ 
+  | Before
+   \
+    |------> (e) BeforeDroneInstantiated
+    |------> (e) AfterDroneInstantiated
+    |------> (e) BeforeDroneEnhanced
+    |------> (e) AfterDroneEnhanced
+   /
+   | Test
+   | After
+  /
+ /
+| AfterRules
+|
+| AfterClass
+ \
+  |------> (c) DestroyDrone
+         \-----> (e) BeforeDroneDestroyed
+         \-----> (e) AfterDroneDestroyed
+         \-----> (e) BeforeDroneDeenhanced
+         \-----> (e) AfterDroneDeenhanced
+/
+| AfterSuite
+....
