@@ -96,4 +96,4 @@ AfterDronePrepared
 (c) - command
 (e) - event
 +
-image::https://raw.githubusercontent.com/MatousJobanek/arquillian-extension-drone/4741907383f4df5ba5b8dd7a7b7d135754316772/drone-spi/src/main/resources/event-flow.png[Drone 2 event flow]
+image::https://raw.githubusercontent.com/MatousJobanek/arquillian-extension-drone/event-flow/drone-spi/src/main/resources/event-flow.png[Drone 2 event flow]
