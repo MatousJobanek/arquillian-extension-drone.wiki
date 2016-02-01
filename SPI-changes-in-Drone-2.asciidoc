@@ -6,7 +6,7 @@
 ** For declaration is used an annotation @ClassLifecycle
 
 * *Deployment scope*
-** Drone will be prepared in BeforeClass phase and destroyed in BeforeUnDeploy phase, resulting in a one instance for all tests belonging to a deployment.
+** Drone will be prepared in the AfterDeploy phase and destroyed in the BeforeUnDeploy phase, resulting in a one instance for all tests belonging to a deployment.
 ** For declaration is used an annotation @OperateOnDeployment with a defined name of the deployment
 
 * *Method scope* 
